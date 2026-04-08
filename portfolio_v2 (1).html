@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Brenda Koech — Pan-African Pharmacist & Health Tech Builder</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,sans-serif;background:#f8f8f6;color:#1a1a1a;line-height:1.6}
+a{color:inherit;text-decoration:none}
+.hero{background:#fff;border-bottom:1px solid #eee;padding:48px 24px 40px}
+.hero-inner{max-width:720px;margin:0 auto;display:flex;align-items:center;gap:28px;flex-wrap:wrap}
+.avatar{width:80px;height:80px;border-radius:50%;background:#1a7a4a;display:flex;align-items:center;justify-content:center;font-size:28px;font-weight:600;color:#fff;flex-shrink:0}
+.hero-text h1{font-size:26px;font-weight:600;color:#1a1a1a;margin-bottom:4px}
+.hero-text p{font-size:15px;color:#555;margin-bottom:12px;line-height:1.5}
+.tags{display:flex;gap:8px;flex-wrap:wrap}
+.tag{font-size:12px;padding:3px 10px;border-radius:20px;background:#e8f5ee;color:#1a7a4a;font-weight:500}
+.links{display:flex;gap:12px;margin-top:14px;flex-wrap:wrap}
+.link-btn{font-size:12px;padding:6px 14px;border-radius:8px;border:1px solid #ddd;background:#fff;color:#333;display:flex;align-items:center;gap:6px;cursor:pointer}
+.link-btn:hover{border-color:#1a7a4a;color:#1a7a4a}
+.nav{background:#fff;border-bottom:1px solid #eee;padding:0 24px;position:sticky;top:0;z-index:10}
+.nav-inner{max-width:720px;margin:0 auto;display:flex;gap:0}
+.nav-item{padding:14px 16px;font-size:13px;color:#888;cursor:pointer;border-bottom:2px solid transparent;font-weight:500}
+.nav-item.active{color:#1a7a4a;border-bottom-color:#1a7a4a}
+.main{max-width:720px;margin:0 auto;padding:32px 24px}
+.section{display:none}.section.active{display:block}
+.section-title{font-size:13px;font-weight:600;color:#888;text-transform:uppercase;letter-spacing:0.6px;margin-bottom:20px}
+.card{background:#fff;border:1px solid #eee;border-radius:14px;padding:20px 22px;margin-bottom:14px}
+.card-top{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;margin-bottom:8px}
+.card-title{font-size:15px;font-weight:600;color:#1a1a1a}
+.card-sub{font-size:13px;color:#888;margin-bottom:10px}
+.card-body{font-size:13px;color:#444;line-height:1.6}
+.badge{display:inline-block;font-size:11px;padding:2px 9px;border-radius:20px;font-weight:500}
+.badge-green{background:#e8f5ee;color:#1a7a4a}
+.badge-blue{background:#e3f2fd;color:#1565c0}
+.badge-amber{background:#fff3e0;color:#e65100}
+.badge-purple{background:#f3e5f5;color:#6a1b9a}
+.badge-spotify{background:#e8f5e9;color:#1DB954}
+.stat-row{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:24px}
+.stat{background:#fff;border:1px solid #eee;border-radius:12px;padding:16px;text-align:center}
+.stat-num{font-size:24px;font-weight:600;color:#1a7a4a}
+.stat-lbl{font-size:11px;color:#888;margin-top:3px}
+.project-link{font-size:12px;color:#1a7a4a;display:inline-flex;align-items:center;gap:4px;margin-top:10px;font-weight:500}
+.spotify-banner{background:#000;border-radius:12px;padding:16px 18px;display:flex;align-items:center;gap:14px;margin-bottom:14px}
+.spotify-icon{width:40px;height:40px;border-radius:50%;background:#1DB954;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.spotify-text h4{font-size:14px;font-weight:600;color:#fff;margin-bottom:3px}
+.spotify-text p{font-size:12px;color:#aaa}
+.spotify-btn{margin-left:auto;padding:7px 14px;background:#1DB954;color:#000;border:none;border-radius:20px;font-size:12px;font-weight:700;cursor:pointer;white-space:nowrap;flex-shrink:0}
+.timeline-item{display:flex;gap:16px;margin-bottom:20px}
+.timeline-dot{width:10px;height:10px;border-radius:50%;background:#1a7a4a;margin-top:5px;flex-shrink:0}
+.timeline-content{flex:1;padding-bottom:4px}
+.timeline-title{font-size:14px;font-weight:600;color:#1a1a1a}
+.timeline-sub{font-size:12px;color:#888;margin-top:2px}
+.timeline-body{font-size:13px;color:#444;margin-top:6px;line-height:1.5}
+.skill-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:20px}
+.skill-item{background:#fff;border:1px solid #eee;border-radius:10px;padding:12px 14px;font-size:13px;color:#333}
+.skill-cat{font-size:11px;color:#888;margin-bottom:4px;font-weight:500}
+.contact-card{background:#1a7a4a;border-radius:14px;padding:24px;text-align:center;color:#fff}
+.contact-card h3{font-size:18px;font-weight:600;margin-bottom:8px}
+.contact-card p{font-size:13px;opacity:0.85;margin-bottom:20px;line-height:1.5}
+.contact-btns{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+.contact-btn{padding:9px 18px;border-radius:8px;font-size:13px;font-weight:500;cursor:pointer;border:none}
+.contact-btn-white{background:#fff;color:#1a7a4a}
+.contact-btn-outline{background:transparent;color:#fff;border:1px solid rgba(255,255,255,0.5)}
+</style>
+</head>
+<body>
+<div class="hero">
+  <div class="hero-inner">
+    <div class="avatar">BK</div>
+    <div class="hero-text">
+      <h1>Brenda Koech</h1>
+      <p>Pan-African Pharmacist &middot; Health Tech Builder for Patient Safety<br>
+      Using AI and data to close the gaps that cost lives across Africa.</p>
+      <div class="tags">
+        <span class="tag">Pharmacovigilance</span>
+        <span class="tag">Machine Learning</span>
+        <span class="tag">Digital Health</span>
+        <span class="tag">Patient Safety</span>
+        <span class="tag">Africa</span>
+      </div>
+      <div class="links">
+        <a href="https://github.com/7brendak" target="_blank" class="link-btn">GitHub</a>
+        <a href="https://medium.com/@Drbrendakoech" target="_blank" class="link-btn">Medium</a>
+        <a href="https://open.spotify.com/show/18expfRpYufvGPGoIiPxVg" target="_blank" class="link-btn">Podcast</a>
+        <a href="https://7brendak.github.io/afyasha" target="_blank" class="link-btn">AfyaSHA Live</a>
+        <a href="mailto:koechi.ict@gmail.com" class="link-btn">Email</a>
+      </div>
+    </div>
+  </div>
+</div>
+<div class="nav">
+  <div class="nav-inner">
+    <div class="nav-item active" onclick="showSection('work',this)">Work</div>
+    <div class="nav-item" onclick="showSection('research',this)">Research</div>
+    <div class="nav-item" onclick="showSection('story',this)">Story</div>
+    <div class="nav-item" onclick="showSection('skills',this)">Skills</div>
+    <div class="nav-item" onclick="showSection('contact',this)">Contact</div>
+  </div>
+</div>
+<div class="main">
+
+<div id="work" class="section active">
+  <div class="stat-row">
+    <div class="stat"><div class="stat-num">2</div><div class="stat-lbl">AI tools built</div></div>
+    <div class="stat"><div class="stat-num">43K+</div><div class="stat-lbl">Records analysed</div></div>
+    <div class="stat"><div class="stat-num">3</div><div class="stat-lbl">Recognitions</div></div>
+  </div>
+
+  <div class="section-title">Podcast</div>
+  <a href="https://open.spotify.com/show/18expfRpYufvGPGoIiPxVg" target="_blank">
+    <div class="spotify-banner">
+      <div class="spotify-icon">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="#000"><path d="M12 0C5.4 0 0 5.4 0 12s5.4 12 12 12 12-5.4 12-12S18.66 0 12 0zm5.521 17.34c-.24.359-.66.48-1.021.24-2.82-1.74-6.36-2.101-10.561-1.141-.418.122-.779-.179-.899-.539-.12-.421.18-.78.54-.9 4.56-1.021 8.52-.6 11.64 1.32.42.18.479.659.301 1.02zm1.44-3.3c-.301.42-.841.6-1.262.3-3.239-1.98-8.159-2.58-11.939-1.38-.479.12-1.02-.12-1.14-.6-.12-.48.12-1.021.6-1.141C9.6 9.9 15 10.561 18.72 12.84c.361.181.54.78.241 1.2zm.12-3.36C15.24 8.4 8.82 8.16 5.16 9.301c-.6.179-1.2-.181-1.38-.721-.18-.601.18-1.2.72-1.381 4.26-1.26 11.28-1.02 15.721 1.621.539.3.719 1.02.419 1.56-.299.421-1.02.599-1.559.3z"/></svg>
+      </div>
+      <div class="spotify-text">
+        <h4>Decoding Healthtech Africa</h4>
+        <p>Now on Spotify &middot; 2 episodes out</p>
+      </div>
+      <button class="spotify-btn">Listen</button>
+    </div>
+  </a>
+
+  <div class="section-title">AI Projects</div>
+  <div class="card">
+    <div class="card-top"><div><div class="card-title">DDI-PREDICT</div><div class="card-sub">Machine Learning &middot; Pharmacovigilance &middot; Python</div></div><span class="badge badge-green">Live</span></div>
+    <div class="card-body">A machine learning framework that predicts which cardiovascular patients are at highest risk of a serious adverse drug reaction, flagging them for pharmacist-clinician review before harm occurs. Trained on 43,626 real-world FDA pharmacovigilance reports. AUC-ROC 0.652. Top predictors: age, polypharmacy burden, statin exposure (SHAP analysis).</div>
+    <a href="https://github.com/7brendak/DDI-PREDICT" target="_blank" class="project-link">View on GitHub &rarr;</a>
+  </div>
+  <div class="card">
+    <div class="card-top"><div><div class="card-title">AfyaSHA Navigator</div><div class="card-sub">AI &middot; Health Navigation &middot; JavaScript</div></div><span class="badge badge-green">Live</span></div>
+    <div class="card-body">An AI-powered tool that tells patients not just which Nairobi hospitals accept SHA (Kenya's national health insurance), but what will actually happen when they arrive. Covers OTP requirements, civil servant coverage nuances, and real-world workflow constraints sourced directly from healthcare professionals.</div>
+    <div style="display:flex;gap:10px;flex-wrap:wrap">
+      <a href="https://7brendak.github.io/afyasha" target="_blank" class="project-link">Live app &rarr;</a>
+      <a href="https://github.com/7brendak/afyasha" target="_blank" class="project-link">GitHub &rarr;</a>
+    </div>
+  </div>
+
+  <div class="section-title" style="margin-top:28px">Community</div>
+  <div class="card">
+    <div class="card-top"><div><div class="card-title">Afia Data &mdash; Inter-University Health Data Archive</div><div class="card-sub">Community Leadership &middot; University Outreach</div></div><span class="badge badge-blue">In progress</span></div>
+    <div class="card-body">Leading university outreach for a community-driven health data archive preventing valuable student research in Kenya from remaining siloed and underutilised. Secured interest from two universities by reframing the pitch around student career outcomes and research visibility.</div>
+  </div>
+  <div class="card">
+    <div class="card-top"><div><div class="card-title">PharmRx Debunked</div><div class="card-sub">Blog &middot; Health Misinformation &middot; Patient Education</div></div><span class="badge badge-green">Active</span></div>
+    <div class="card-body">Translating complex clinical evidence into accessible, Africa-centred health information. Countering medication misinformation on social media. 100 readers monthly.</div>
+    <a href="https://medium.com/@Drbrendakoech" target="_blank" class="project-link">Read on Medium &rarr;</a>
+  </div>
+</div>
+
+<div id="research" class="section">
+  <div class="section-title">Publications &amp; Presentations</div>
+  <div class="card">
+    <div class="card-top"><div><div class="card-title">Assessment of Potential Drug-Drug Interactions in Hospitalised Cardiovascular Patients at Kenyatta National Hospital</div><div class="card-sub">Brenda Koech, Ermias Mergia Terefe &middot; USIU-Africa</div></div><span class="badge badge-purple">Published</span></div>
+    <div class="card-body">Retrospective cross-sectional study of 100 cardiovascular inpatients at KNH. Found a high prevalence of potential drug-drug interactions, with severe interactions directly linked to uncontrolled hypertension, major bleeding, and renal deterioration.</div>
+    <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px">
+      <span class="badge badge-purple">ISPE Scholarship Recipient</span>
+      <span class="badge badge-blue">PSK Conference 2024</span>
+      <span class="badge badge-amber">africaSTEMI 2026 &mdash; Submitted</span>
+    </div>
+  </div>
+  <div class="card">
+    <div class="card-top"><div><div class="card-title">From Detection to Prediction: A Machine Learning Framework for ADR Risk Stratification</div><div class="card-sub">Brenda Koech &middot; Building on KNH study</div></div><span class="badge badge-amber">Submitted</span></div>
+    <div class="card-body">Proof-of-concept ML framework extending DDI research into predictive pharmacovigilance. Applied to 43,626 FAERS cardiovascular reports. XGBoost with SHAP explainability. AUC-ROC 0.652. Submitted for presentation at africaSTEMI Live 2026, Nairobi.</div>
+    <a href="https://github.com/7brendak/DDI-PREDICT" target="_blank" class="project-link">View model code &rarr;</a>
+  </div>
+
+  <div class="section-title" style="margin-top:28px">Recognitions</div>
+  <div class="card">
+    <div class="card-body" style="display:flex;flex-direction:column;gap:14px">
+      <div><strong style="font-size:13px;color:#1a1a1a">ISPE Scholarship</strong><br><span style="font-size:12px;color:#666">International Society of Pharmacoepidemiology. Awarded for research quality on drug-drug interactions in Kenyan cardiovascular patients.</span></div>
+      <div><strong style="font-size:13px;color:#1a1a1a">Mandela Rhodes Scholarship Finalist</strong><br><span style="font-size:12px;color:#666">Shortlisted and interviewed in South Africa.</span></div>
+      <div><strong style="font-size:13px;color:#1a1a1a">University of Cape Town Partial Scholarship</strong><br><span style="font-size:12px;color:#666">Awarded for MSc in Global Health Ethics with AI focus.</span></div>
+      <div><strong style="font-size:13px;color:#1a1a1a">University of Bristol &mdash; Unconditional Offer</strong><br><span style="font-size:12px;color:#666">MSc Artificial Intelligence for Medicine and Health, September 2026.</span></div>
+    </div>
+  </div>
+</div>
+
+<div id="story" class="section">
+  <div class="section-title">Background</div>
+  <div class="card" style="margin-bottom:24px">
+    <div class="card-body" style="font-size:14px;line-height:1.8;color:#333">
+      I grew up in Tambach, a small village in Kenya's Elgeyo Marakwet County, where a single dispensary served the entire community and every serious case was referred onwards. I became a pharmacist because I wanted to close that gap from the clinical side. I now understand the gap is also an intelligence gap &mdash; and that AI, built responsibly and deployed thoughtfully, is how it closes.
+      <br><br>
+      My grandmother died of heart failure, on multiple medications, fully compliant. After I qualified as a pharmacist and began studying drug interactions, I found myself asking: did anyone ever look at everything she was taking together and ask whether the combination itself was the problem? That question became my research. That research became DDI-PREDICT.
+      <br><br>
+      I am a pharmacist who became a data scientist out of necessity. I build tools because the problems cannot wait.
+    </div>
+  </div>
+  <div class="section-title">Journey</div>
+  <div style="padding-left:4px">
+    <div class="timeline-item"><div><div class="timeline-dot"></div></div><div class="timeline-content"><div class="timeline-title">DDI-PREDICT &amp; AfyaSHA Navigator</div><div class="timeline-sub">2026 &middot; Independent</div><div class="timeline-body">Built two AI tools independently &mdash; a pharmacovigilance ML model and an AI health navigation app for Kenya.</div></div></div>
+    <div class="timeline-item"><div><div class="timeline-dot"></div></div><div class="timeline-content"><div class="timeline-title">Decoding Healthtech Africa &mdash; Podcast Launch</div><div class="timeline-sub">2026 &middot; Spotify</div><div class="timeline-body">Launched a podcast exploring how technology is reshaping healthcare across Africa. Now live on Spotify.</div></div></div>
+    <div class="timeline-item"><div><div class="timeline-dot"></div></div><div class="timeline-content"><div class="timeline-title">Volunteer Pharmacist &mdash; Living Room Hospital, Eldoret</div><div class="timeline-sub">January 2026</div><div class="timeline-body">Integrated into chemotherapy preparation team. Introduced pre-labelling and verification system improving medication safety and administration timing.</div></div></div>
+    <div class="timeline-item"><div><div class="timeline-dot"></div></div><div class="timeline-content"><div class="timeline-title">ISPE Scholarship &mdash; DDI Research at KNH</div><div class="timeline-sub">2024&ndash;2025</div><div class="timeline-body">Published research on drug interactions among cardiovascular inpatients at Kenyatta National Hospital. Recognised by the International Society of Pharmacoepidemiology.</div></div></div>
+    <div class="timeline-item"><div><div class="timeline-dot"></div></div><div class="timeline-content"><div class="timeline-title">Adverse Event Reporting Training &mdash; Elara x AstraZeneca</div><div class="timeline-sub">2024</div><div class="timeline-body">Trained in pharmacovigilance and adverse event reporting through a contract with Elara in collaboration with AstraZeneca.</div></div></div>
+    <div class="timeline-item"><div><div class="timeline-dot"></div></div><div class="timeline-content"><div class="timeline-title">BSc Pharmacy &mdash; USIU-Africa</div><div class="timeline-sub">Nairobi, Kenya</div><div class="timeline-body">School of Pharmacy and Health Sciences, United States International University &mdash; Africa.</div></div></div>
+  </div>
+</div>
+
+<div id="skills" class="section">
+  <div class="section-title">Technical</div>
+  <div class="skill-grid">
+    <div class="skill-item"><div class="skill-cat">Machine Learning</div>XGBoost, SHAP, Scikit-learn, Python</div>
+    <div class="skill-item"><div class="skill-cat">Data Analysis</div>Pandas, SPSS, FAERS, PhysioNet</div>
+    <div class="skill-item"><div class="skill-cat">Web Development</div>HTML, CSS, JavaScript, GitHub Pages</div>
+    <div class="skill-item"><div class="skill-cat">AI Integration</div>Claude API, Anthropic, Prompt Engineering</div>
+    <div class="skill-item"><div class="skill-cat">Pharmacovigilance</div>FAERS, ADR Reporting, Signal Detection</div>
+    <div class="skill-item"><div class="skill-cat">Tools</div>Google Colab, Git, GitHub, VS Code</div>
+  </div>
+  <div class="section-title">Clinical &amp; Domain</div>
+  <div class="skill-grid">
+    <div class="skill-item"><div class="skill-cat">Pharmacy Practice</div>Clinical pharmacy, medication reconciliation, chemotherapy preparation</div>
+    <div class="skill-item"><div class="skill-cat">Drug Safety</div>DDI screening, ADR classification, Lexicomp, Medscape</div>
+    <div class="skill-item"><div class="skill-cat">Research</div>Retrospective study design, IRB compliance, academic writing</div>
+    <div class="skill-item"><div class="skill-cat">Health Systems</div>Kenya health system, SHA navigation, African health policy</div>
+  </div>
+</div>
+
+<div id="contact" class="section">
+  <div class="contact-card">
+    <h3>Let's build something that matters</h3>
+    <p>Open to collaborations on AI in healthcare, pharmacovigilance research, African health systems, and conversations on Decoding Healthtech Africa.</p>
+    <div class="contact-btns">
+      <a href="mailto:koechi.ict@gmail.com"><button class="contact-btn contact-btn-white">Send an email</button></a>
+      <a href="https://open.spotify.com/show/18expfRpYufvGPGoIiPxVg" target="_blank"><button class="contact-btn contact-btn-outline">Podcast</button></a>
+      <a href="https://github.com/7brendak" target="_blank"><button class="contact-btn contact-btn-outline">GitHub</button></a>
+      <a href="https://medium.com/@Drbrendakoech" target="_blank"><button class="contact-btn contact-btn-outline">Medium</button></a>
+    </div>
+  </div>
+  <div style="margin-top:20px;font-size:12px;color:#aaa;text-align:center">Brenda Koech &middot; Nairobi, Kenya &middot; koechi.ict@gmail.com</div>
+</div>
+
+</div>
+<script>
+function showSection(id,el){
+  document.querySelectorAll('.section').forEach(function(s){s.classList.remove('active')});
+  document.querySelectorAll('.nav-item').forEach(function(n){n.classList.remove('active')});
+  document.getElementById(id).classList.add('active');
+  el.classList.add('active');
+}
+</script>
+</body>
+</html>
